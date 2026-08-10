@@ -3,6 +3,10 @@ package com.test.northstarbe.transactions.service;
 import com.test.northstarbe.transactions.dto.TransactionRequest;
 import com.test.northstarbe.transactions.entity.BankTransaction;
 import com.test.northstarbe.transactions.repository.TransactionRepository;
+import com.test.northstarbe.customer.repository.CustomerProductRepository;
+import com.test.northstarbe.product.service.ProductService;
+import com.test.northstarbe.shared.ApiException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
@@ -10,12 +14,20 @@ import java.util.List;
 @Service
 public class TransactionService {
     private final TransactionRepository repo;
+    private final CustomerProductRepository customerProducts;
+    private final ProductService productCatalog;
 
-    public TransactionService(TransactionRepository repo) {
+    public TransactionService(TransactionRepository repo, CustomerProductRepository customerProducts, ProductService productCatalog) {
         this.repo = repo;
+        this.customerProducts = customerProducts;
+        this.productCatalog = productCatalog;
     }
 
     public BankTransaction create(TransactionRequest r) {
+        productCatalog.getActive(r.productCode());
+        boolean enrolled = customerProducts.findByCustomerIdAndAccountNumberAndProductCode(r.customerId(), r.accountNumber(), r.productCode()).stream()
+                .anyMatch(enrollment -> enrollment.activeOn(r.transactionDate()));
+        if (!enrolled) throw new ApiException(HttpStatus.BAD_REQUEST, "PRODUCT_NOT_ENROLLED", "Customer is not enrolled in this product for the specified account and transaction date");
         BankTransaction t = new BankTransaction();
         t.transactionDate = r.transactionDate();
         t.customerId = r.customerId();

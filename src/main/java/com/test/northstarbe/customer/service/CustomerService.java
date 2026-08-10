@@ -6,6 +6,7 @@ import com.test.northstarbe.customer.entity.Customer;
 import com.test.northstarbe.customer.entity.CustomerProduct;
 import com.test.northstarbe.customer.repository.CustomerProductRepository;
 import com.test.northstarbe.customer.repository.CustomerRepository;
+import com.test.northstarbe.product.service.ProductService;
 import com.test.northstarbe.shared.ApiException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,12 @@ import java.util.List;
 public class CustomerService {
     private final CustomerRepository customers;
     private final CustomerProductRepository products;
+    private final ProductService productCatalog;
 
-    public CustomerService(CustomerRepository customers, CustomerProductRepository products) {
+    public CustomerService(CustomerRepository customers, CustomerProductRepository products, ProductService productCatalog) {
         this.customers = customers;
         this.products = products;
+        this.productCatalog = productCatalog;
     }
 
     public Customer create(CustomerRequest r) {
@@ -43,6 +46,7 @@ public class CustomerService {
 
     public CustomerProduct assign(String customerId, CustomerProductRequest r) {
         get(customerId);
+        productCatalog.getActive(r.productCode());
         if (r.effectiveTo() != null && r.effectiveTo().isBefore(r.effectiveFrom())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "INVALID_DATE_RANGE", "Effective-to must follow effective-from");
         }

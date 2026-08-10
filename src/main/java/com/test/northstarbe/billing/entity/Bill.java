@@ -7,12 +7,12 @@ import java.time.*;
 import java.util.*;
 
 @Entity
-@Table(name = "bills", uniqueConstraints = @UniqueConstraint(columnNames = {"customerId", "accountNumber", "billMonth", "billYear"}))
+@Table(name = "bills", uniqueConstraints = @UniqueConstraint(columnNames = {"customerId", "billMonth", "billYear"}))
 public class Bill {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
-    public String customerId, accountNumber, correlationId, billStatus;
+    public String customerId, correlationId, billStatus;
     public int billMonth, billYear;
     public LocalDate billStartDate, billEndDate;
     @Column(precision = 19, scale = 2)
