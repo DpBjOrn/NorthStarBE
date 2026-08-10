@@ -1,0 +1,2 @@
+package com.test.northstarbe.transactions.repository; import com.test.northstarbe.transactions.entity.AccountBalanceSummary; import org.springframework.data.jpa.repository.*; import java.time.*; import java.util.*;
+public interface BalanceRepository extends JpaRepository<AccountBalanceSummary,Long>{@Query("select b from AccountBalanceSummary b where b.customerId=:customerId and b.accountNumber=:account and b.balanceDate between :from and :to") List<AccountBalanceSummary> inPeriod(String customerId,String account,LocalDate from,LocalDate to);}

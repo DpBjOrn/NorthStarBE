@@ -1,0 +1,2 @@
+package com.test.northstarbe.billing.repository; import com.test.northstarbe.billing.entity.Bill; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*;
+public interface BillRepository extends JpaRepository<Bill,Long>{boolean existsByCustomerIdAndAccountNumberAndBillMonthAndBillYear(String c,String a,int m,int y); Optional<Bill> findByCustomerIdAndBillMonthAndBillYear(String c,int m,int y);}
