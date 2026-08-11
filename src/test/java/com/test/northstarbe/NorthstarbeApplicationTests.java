@@ -5,7 +5,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-@ActiveProfiles("oracle")
+@ActiveProfiles("test")
 @SpringBootTest
 class NorthstarbeApplicationTests {
 
